@@ -1,0 +1,145 @@
+# 🌸 Flor de Aço
+
+> Análises colaborativas sobre feminicídio no Brasil - dados, estudos e visualizações open source.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Kaggle](https://img.shields.io/badge/Dataset-Kaggle-blue?logo=kaggle)](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br)
+[![GitHub Stars](https://img.shields.io/github/stars/rafa-trindade/flor-de-aco?style=social)](https://github.com/rafa-trindade/flor-de-aco)
+
+---
+
+## Sobre o projeto
+
+**Flor de Aço** é um ambiente colaborativo para análise da violência contra mulheres no Brasil.
+
+O projeto reúne uma série histórica de dados sobre feminicídio - cuidadosamente curados, padronizados e documentados - e oferece uma estrutura pronta para que pesquisadores, cientistas de dados e profissionais possam conduzir seus próprios estudos de forma organizada e reproduzível.
+
+O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br) e cobre diferentes manifestações da violência contra mulheres: desde registros policiais até óbitos por causas externas, com informações sobre perfis das vítimas, contextos, padrões territoriais e dinâmicas dos registros.
+
+---
+
+## Estrutura do repositório
+
+```
+flor-de-aco/
+│
+├── README.md
+├── LICENSE
+├── .gitignore
+├── requirements.txt
+│
+├── data/                   # dados baixados do Kaggle (ignorado pelo git)
+│
+├── setup/
+│   ├── setup.py            # configura o ambiente virtual automaticamente
+│   └── kaggle_download.py  # baixa o dataset e salva em data/
+│
+├── docs/
+│   ├── dicionario_variaveis.md
+│   └── referencias.md
+│
+├── sandbox/
+│   └── _template/          # copie esta pasta para iniciar seu estudo
+│       ├── README.md
+│       ├── exploracao.ipynb
+│       └── modelagem.ipynb
+│
+└── estudos/                # estudos concluídos e revisados
+```
+
+---
+
+## Como começar
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/rafa-trindade/flor-de-aco.git
+cd flor-de-aco
+```
+
+### 2. Configure o ambiente
+
+```bash
+python setup/setup.py
+```
+
+O script detecta seu sistema operacional (Windows, Linux ou Mac) e cria automaticamente o ambiente virtual com todas as dependências.
+
+### 3. Baixe os dados
+
+```bash
+python setup/kaggle_download.py
+```
+
+> Você precisa ter uma conta no Kaggle e o arquivo `kaggle.json` configurado. Veja as instruções em [setup/kaggle_setup.md](setup/kaggle_setup.md).
+
+### 4. Inicie seu estudo
+
+Copie o template para sua pasta:
+
+```bash
+cp -r sandbox/_template sandbox/seu_nome
+```
+
+Abra os notebooks e comece:
+
+| Notebook | Descrição |
+|---|---|
+| `exploracao.ipynb` | Análise exploratória dos dados |
+| `modelagem.ipynb` | Modelagem estatística e machine learning |
+
+---
+
+## Submetendo um estudo
+
+Quando seu estudo estiver concluído, veja o guia completo em [estudos/README.md](estudos/README.md).
+
+O fluxo resumido é:
+
+1. Finalize e valide seus notebooks em `sandbox/seu_nome/`
+2. Mova para `estudos/seu_nome/`
+3. Abra um Pull Request com o título `[Estudo] Título do seu estudo`
+
+---
+
+## Sugerindo novas bases de dados
+
+Conhece uma fonte de dados relevante que deveria integrar o dataset?
+
+**Abra uma Issue** com o template abaixo:
+
+```
+Título: [Nova Base] Nome da fonte
+
+- Fonte: nome da instituição ou portal
+- URL: link de acesso
+- Cobertura: período e abrangência geográfica
+- Descrição: o que essa base adiciona ao dataset atual
+- Formato: CSV / Excel / API / outro
+```
+
+Toda sugestão será avaliada considerando qualidade, confiabilidade da fonte e compatibilidade com os dados existentes.
+
+---
+
+## Documentação
+
+- [Dicionário de variáveis](docs/dicionario_variaveis.md)
+- [Referências e fontes](docs/referencias.md)
+
+---
+
+## Contribuindo
+
+Contribuições são bem-vindas. Para estudos, siga o fluxo da seção acima. Para melhorias na estrutura do repositório, scripts ou documentação, abra uma Issue ou Pull Request diretamente.
+
+---
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
+
+---
+
+*Dados contra o feminicídio. 🌸*
