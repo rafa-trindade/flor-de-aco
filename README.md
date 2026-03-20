@@ -1,4 +1,4 @@
-# 🌸 Flor de Aço
+# Flor de Aço: Dados contra o Feminicídio
 
 > Análises colaborativas sobre feminicídio no Brasil - dados, estudos e visualizações open source.
 
