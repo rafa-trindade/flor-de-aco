@@ -21,28 +21,30 @@ O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel 
 ```
 flor-de-aco/
 │
-├── README.md
-├── LICENSE
-├── .gitignore
-├── requirements.txt
+├── README.md                        # apresentação e guia principal do projeto
+├── LICENSE                          # licença MIT
+├── .gitignore                       # arquivos e pastas ignorados pelo git
+├── requirements.txt                 # dependências base do projeto
 │
-├── data/                   # dados baixados do Kaggle (ignorado pelo git)
+├── data/                            # dados baixados do Kaggle (ignorado pelo git)
 │
 ├── setup/
-│   ├── setup.py            # configura o ambiente virtual automaticamente
-│   └── kaggle_download.py  # baixa o dataset e salva em data/
+│   ├── setup.py                     # configura o ambiente virtual automaticamente
+│   ├── kaggle_download.py           # baixa o dataset e salva em data/
+│   └── kaggle_setup.md              # instruções para configurar credenciais do Kaggle
 │
 ├── docs/
-│   ├── dicionario_variaveis.md
-│   └── referencias.md
+│   ├── dicionario_variaveis.md      # descrição das variáveis do dataset
+│   └── referencias.md               # fontes, legislação e leituras de referência
 │
 ├── sandbox/
-│   └── _template/          # copie esta pasta para iniciar seu estudo
-│       ├── README.md
-│       ├── exploracao.ipynb
-│       └── modelagem.ipynb
+│   └── _template/                   # copie esta pasta para iniciar seu estudo
+│       ├── README.md                # guia de uso e identificação do estudo
+│       ├── exploracao.ipynb         # notebook de análise exploratória
+│       └── modelagem.ipynb          # notebook de modelagem e machine learning
 │
-└── estudos/                # estudos concluídos e revisados
+└── estudos/
+    └── README.md                    # guia de submissão de estudos concluídos
 ```
 
 ---
