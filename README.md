@@ -12,7 +12,7 @@ Inicialmente idealizado por **[Gabrielle Urcioli](https://www.linkedin.com/in/ga
 
 O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br) e cobre diferentes manifestações da violência contra mulheres: desde registros policiais até óbitos por causas externas, com informações sobre perfis das vítimas, contextos, padrões territoriais e dinâmicas dos registros.
 
-O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel público e interativo — um instrumento de monitoramento, conscientização e enfrentamento da violência contra mulheres no Brasil.
+O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel público e interativo - um instrumento de monitoramento, conscientização e enfrentamento da violência contra mulheres no Brasil.
 
 ---
 
