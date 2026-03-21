@@ -28,9 +28,12 @@ _Escreva aqui sua pergunta principal._
 ### 1. Copie o template
 
 ```bash
-cp -r sandbox/_template sandbox/seu_nome
-```
+# substitua pelo seu nome
+cp -r sandbox/_template sandbox/nome_sobrenome
 
+# exemplo
+cp -r sandbox/_template sandbox/rafael_trindade
+```
 ### 2. Configure o ambiente
 
 Execute o script de setup na raiz do repositório:
