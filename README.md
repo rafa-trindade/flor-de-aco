@@ -56,6 +56,8 @@ git clone https://github.com/rafa-trindade/flor-de-aco.git
 cd flor-de-aco
 ```
 
+---
+
 ### 2. Configure o Ambiente
 
 ```bash
@@ -64,6 +66,8 @@ python setup/setup.py
 
 O script detecta seu sistema operacional (Windows, Linux ou Mac) e cria automaticamente o ambiente virtual com todas as dependências.
 
+---
+
 ### 3. Baixe os Dados
 
 ```bash
@@ -71,6 +75,8 @@ python setup/kaggle_download.py
 ```
 
 > Você precisa ter uma conta no Kaggle e o arquivo `kaggle.json` configurado. Veja as instruções em [setup/kaggle_setup.md](setup/kaggle_setup.md).
+
+---
 
 ### 4. Inicie seu Estudo
 
