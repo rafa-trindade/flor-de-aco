@@ -87,6 +87,8 @@ Abra os notebooks e comece:
 | `exploracao.ipynb` | Análise exploratória dos dados |
 | `modelagem.ipynb` | Modelagem estatística e machine learning |
 
+> Artefatos adicionais podem ser incluídos livremente na sua pasta. Evite versionar arquivos grandes - modelos treinados e dados derivados não devem ser commitados.
+
 ---
 
 ## Submetendo um Estudo
@@ -95,12 +97,12 @@ Quando seu estudo estiver concluído, veja o guia completo em [estudos/README.md
 
 O fluxo resumido é:
 
-1. Finalize e valide seus notebooks em `sandbox/seu_nome/`
-2. Faça o commit com o padrão:
+1. Finalize e valide seus notebooks/artefatos em `sandbox/seu_nome/`
+2. Mova para `estudos/seu_nome/`
+3. Faça o commit com o padrão:
 ```
-   feat: adiciona estudo de seu_nome - título do estudo
+   feat: adiciona estudo de seu_nome — título do estudo
 ```
-3. Mova para `estudos/seu_nome/`
 4. Abra um Pull Request com o título `[Estudo] Título do seu estudo`
 
 ---
