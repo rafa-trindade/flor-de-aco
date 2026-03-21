@@ -101,7 +101,7 @@ O fluxo resumido é:
 2. Mova para `estudos/seu_nome/`
 3. Faça o commit com o padrão:
 ```
-   feat: adiciona estudo de seu_nome — título do estudo
+   feat: adiciona estudo de seu_nome - título do estudo
 ```
 4. Abra um Pull Request com o título `[Estudo] Título do seu estudo`
 
