@@ -77,7 +77,7 @@ python setup/kaggle_download.py
 Copie o template para sua pasta:
 
 ```bash
-cp -r sandbox/_template sandbox/seu_nome
+cp -r sandbox/_template sandbox/nome_sobrenome
 ```
 
 Abra os notebooks e comece:
