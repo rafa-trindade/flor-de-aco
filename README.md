@@ -16,7 +16,7 @@ O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel 
 
 ---
 
-## Estrutura do repositório
+## Estrutura do Repositório
 
 ```
 flor-de-aco/
@@ -47,16 +47,16 @@ flor-de-aco/
 
 ---
 
-## Como começar
+## Como Começar
 
-### 1. Clone o repositório
+### 1. Clone o Repositório
 
 ```bash
 git clone https://github.com/rafa-trindade/flor-de-aco.git
 cd flor-de-aco
 ```
 
-### 2. Configure o ambiente
+### 2. Configure o Ambiente
 
 ```bash
 python setup/setup.py
@@ -64,7 +64,7 @@ python setup/setup.py
 
 O script detecta seu sistema operacional (Windows, Linux ou Mac) e cria automaticamente o ambiente virtual com todas as dependências.
 
-### 3. Baixe os dados
+### 3. Baixe os Dados
 
 ```bash
 python setup/kaggle_download.py
@@ -72,7 +72,7 @@ python setup/kaggle_download.py
 
 > Você precisa ter uma conta no Kaggle e o arquivo `kaggle.json` configurado. Veja as instruções em [setup/kaggle_setup.md](setup/kaggle_setup.md).
 
-### 4. Inicie seu estudo
+### 4. Inicie seu Estudo
 
 Copie o template para sua pasta:
 
@@ -89,19 +89,23 @@ Abra os notebooks e comece:
 
 ---
 
-## Submetendo um estudo
+## Submetendo um Estudo
 
 Quando seu estudo estiver concluído, veja o guia completo em [estudos/README.md](estudos/README.md).
 
 O fluxo resumido é:
 
 1. Finalize e valide seus notebooks em `sandbox/seu_nome/`
-2. Mova para `estudos/seu_nome/`
-3. Abra um Pull Request com o título `[Estudo] Título do seu estudo`
+2. Faça o commit com o padrão:
+```
+   feat: adiciona estudo de seu_nome - título do estudo
+```
+3. Mova para `estudos/seu_nome/`
+4. Abra um Pull Request com o título `[Estudo] Título do seu estudo`
 
 ---
 
-## Sugerindo novas bases de dados
+## Sugerindo novas Bases de Dados
 
 Conhece uma fonte de dados relevante que deveria integrar o dataset?
 
