@@ -8,7 +8,7 @@
 
 **Flor de Aço** nasceu da necessidade de transformar dados dispersos sobre violência de gênero em um recurso estruturado, comparável e pronto para análise - porque entender a escala do problema é o primeiro passo para enfrentá-lo.
 
-Inicialmente idealizado por **[Gabrielle Urcioli](https://www.linkedin.com/in/gabrielle-urcioli/)**, o projeto reúne uma série histórica de dados sobre feminicídio - cuidadosamente curados, padronizados e documentados - e oferece uma estrutura pronta para que pesquisadores, cientistas de dados e profissionais possam conduzir seus próprios estudos de forma organizada e reproduzível.
+Inicialmente idealizado por **[Gabrielle Urcioli](https://www.linkedin.com/in/gabrielle-urcioli/)** e **[Rafael Trindade](https://www.linkedin.com/in/rafatrindade/)**, o projeto reúne uma série histórica de dados sobre feminicídio - cuidadosamente curados, padronizados e documentados - e oferece uma estrutura pronta para que pesquisadores, cientistas de dados e profissionais possam conduzir seus próprios estudos de forma organizada e reproduzível.
 
 O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br) e cobre diferentes manifestações da violência contra mulheres: desde registros policiais até óbitos por causas externas, com informações sobre perfis das vítimas, contextos, padrões territoriais e dinâmicas dos registros.
 
