@@ -36,6 +36,7 @@ O dataset reúne 5 fontes públicas, harmonizadas e prontas para análise:
 flor-de-aco/
 │
 ├── README.md                        # apresentação e guia principal do projeto
+├── CHANGELOG.md                     # histórico de mudanças do dataset e do repositório
 ├── LICENSE                          # licença MIT
 ├── .gitignore                       # arquivos e pastas ignorados pelo git
 ├── requirements.txt                 # dependências base do projeto
