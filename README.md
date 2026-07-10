@@ -16,8 +16,22 @@ O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel 
 
 ---
 
-## Estrutura do Repositório
-
+## Fontes de Dados
+ 
+O dataset reúne 5 fontes públicas, harmonizadas e prontas para análise:
+ 
+| Fonte | O que traz |
+|---|---|
+| **DataSenado** | Percepção/vivência de violência doméstica, rodadas bienais 2005–2025 |
+| **SIM/DATASUS** | Óbitos femininos por causas externas (proxy de feminicídio), série desde 1996 |
+| **PNS/IBGE** | Mulheres vítimas de violência (física, psicológica, sexual), 2013 e 2019 |
+| **Sinesp/MJSP** | Indicadores de segurança pública por UF, incl. feminicídio (quando publicado) |
+| **Macrorregião de Saúde** | Base auxiliar de geolocalização municipal (Ministério da Saúde) |
+ 
+> Detalhes de cada fonte (descrição, período, ressalvas metodológicas) em [docs/referencias.md](docs/referencias.md). Colunas de cada arquivo em [docs/dicionario_variaveis.md](docs/dicionario_variaveis.md).
+ 
+---
+ 
 ```
 flor-de-aco/
 │
@@ -27,6 +41,14 @@ flor-de-aco/
 ├── requirements.txt                 # dependências base do projeto
 │
 ├── data/                            # dados baixados do Kaggle (ignorado pelo git)
+│   ├── mjsp/                         # Sinesp/MJSP - feminicídio e proxy de MVI feminina
+│   ├── datasen/                      # DataSenado - violência doméstica declarada
+│   │   ├── raw/                      # microdados brutos por rodada
+│   │   └── dict/                     # dicionários oficiais por rodada
+│   ├── datasus_sim/                  # SIM/DATASUS - óbitos femininos (proxy de feminicídio)
+│   ├── ibge/                         # PNS/IBGE - mulheres vítimas de violência
+│   │   └── raw/                      # microdados brutos de posição fixa
+│   └── macroregiao/                  # base auxiliar de geolocalização municipal
 │
 ├── setup/
 │   ├── setup.py                     # configura o ambiente virtual automaticamente
@@ -142,6 +164,8 @@ Toda sugestão será avaliada considerando qualidade, confiabilidade da fonte e 
 
 - [Dicionário de variáveis](docs/dicionario_variaveis.md)
 - [Referências e fontes](docs/referencias.md)
+- [Changelog](CHANGELOG.md)
+
 
 ---
 
