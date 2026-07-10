@@ -6,6 +6,11 @@ Os dados que compõem o dataset foram extraídos, processados e harmonizados a p
 
 | Fonte | Descrição | Link |
 |---|---|---|
+| **DataSenado (Senado Federal)** | Pesquisa Violência Doméstica e Familiar contra a Mulher - rodadas bienais, 2005 a 2025 (autorreferida, por telefone) | [senado.leg.br/institucional/datasenado](https://www.senado.leg.br/institucional/datasenado/paineis_dados/#/dados-abertos) |
+| **SIM/DATASUS (Ministério da Saúde)** | Sistema de Informações sobre Mortalidade - série histórica de óbitos femininos por causas externas (CID-10 X85-Y09, Y35), potencial enquadramento como feminicídio | [datasus.saude.gov.br/mortalidade-desde-1996-pela-cid-10](https://datasus.saude.gov.br/mortalidade-desde-1996-pela-cid-10) |
+| **PNS/IBGE** | Pesquisa Nacional de Saúde - mulheres vítimas de violência (física, psicológica, sexual), edições 2013 e 2019 | [ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html) |
+| **Sinesp/MJSP** | Validador de Dados Estatísticos (VDE) - indicadores nacionais de segurança pública por UF, incl. filtro de feminicídio (explícito, quando publicado) e proxy declarado (homicídio doloso + vítima mulher) | [dados.mj.gov.br/dataset/sistema-nacional-de-estatisticas-de-seguranca-publica](https://dados.mj.gov.br/dataset/sistema-nacional-de-estatisticas-de-seguranca-publica) |
+| **Ministério da Saúde (base auxiliar)** | Macrorregião e Região de Saúde - geolocalização de municípios, usada para agregação territorial das demais bases | [dados.gov.br](https://dados.gov.br/dados/conjuntos-dados/macrorregiao-de-saude) |
 
 
 > Os dados são de domínio público. A curadoria, padronização e harmonização são de responsabilidade do projeto Flor de Aço.
