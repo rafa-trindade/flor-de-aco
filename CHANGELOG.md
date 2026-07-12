@@ -9,7 +9,72 @@ As datas seguem o histórico real de commits dos repositórios
 
 ---
 
-## [2026-07-10] - `flor-de-aco` + `flor-de-aco-foundation`
+## [2026-07-11] - `flor-de-aco-foundation`: orquestração e resiliência do pipeline
+
+### Added
+- `scripts/common/paths.py`: `BASE_DIR`/`DATA_DIR`/`LANDING_DIR`/`PROCESSED_DIR`
+  centralizados. Antes, cada fonte redefinia esses caminhos do zero no
+  próprio `base_*.py`.
+- `scripts/config/fontes.py`: registro central de todas as fontes do
+  pipeline (extract, process, mapeamento para o Kaggle, notas). Adicionar
+  uma fonte nova deixa de exigir editar `load_to_kaggle.py` manualmente.
+- `run_all.py`: orquestrador do pipeline na raiz do projeto.
+  - `python3 run_all.py` roda extract + process de todas as fontes
+    automáticas em sequência; `--only <fonte>` roda uma só;
+    `--process-only` pula o extract. Fontes manuais (DataSenado,
+    PNS/IBGE) são avisadas em vez de quebrar a execução.
+  - `--force-load` / `--no-load`: controle explícito sobre rodar ou não
+    `load_to_bucket.py`/`load_to_kaggle.py` no final da execução.
+- `scripts/common/exit_codes.py`: contrato de 3 estados para scripts de
+  extract -- `SUCESSO` (dado novo), `SEM_NOVIDADE` (nada mudou, não é
+  erro) e `ERRO`. Implementado no SIM (o único com process caro:
+  conversão `.dbc` -> `.parquet` -> CSV via DuckDB) e no
+  `load_to_bucket.py`.
+
+### Changed
+- `scripts/extract/dados_abertos/` renomeado para `scripts/extract/macroregiao/`
+  (e o equivalente em `scripts/process/`) -- a pasta continha só o fetch de
+  macrorregião de saúde, o nome genérico gerava ambiguidade. Nenhum dado
+  em `data/` foi movido, só código.
+- `scripts/extract/datasus/base_ftp.py`: correção de PASV atrás de
+  NAT/load balancer (ignora o IP devolvido pelo servidor, usa o host da
+  conexão de controle), logging estruturado com timestamp/tipo de
+  exceção, backoff exponencial com jitter no lugar de espera fixa, e
+  agora também distingue "arquivo já completo" (SKIP) de "baixei algo de
+  fato" -- necessário pro contrato de 3 estados funcionar. Não adiciona
+  dependências novas (só biblioteca padrão do Python).
+- `scripts/kaggle/load_to_kaggle.py`: `FONTES_PARA_ENVIAR` agora é
+  derivado de `scripts/config/fontes.py` em vez de lista hardcoded
+  (também corrige: a pasta `mjsp` estava faltando na lista anterior).
+- `run_all.py`/`load_to_bucket.py`/`load_to_kaggle.py` só publicam
+  (upload pro MinIO + nova versão no Kaggle) quando pelo menos uma fonte
+  automática relatou dado novo de verdade nesta execução -- evita criar
+  uma versão nova no Kaggle toda vez que o pipeline roda sem nenhuma
+  mudança real.
+
+### Fixed
+- `fetch_sim_causas_externas.py`: `OUTPUT_DIR` passou de string de
+  caminho relativo solta para `LANDING_DIR` central, consistente com o
+  resto do projeto.
+- **Bug real no orquestrador**: `run_all.py` usava
+  `importlib.import_module()` + checava `hasattr(mod, "main")` para
+  decidir se rodava um script. Três scripts do projeto não expõem
+  `main()` (só têm código sob `if __name__ == "__main__":`) --
+  `fetch_sim_causas_externas.py`, `process_sim_feminicidio.py` e
+  `process_violencia_domestica_pnvd.py`. Nesses casos o extract/process
+  era **pulado silenciosamente**, sem nenhum erro ou aviso -- o resumo
+  final mostrava `✔` mesmo sem nada ter rodado de verdade. Corrigido
+  trocando para `runpy.run_module(..., run_name="__main__")`, que executa
+  o bloco `__main__` de qualquer jeito que o script esteja escrito.
+  Descoberto ao rodar `run_all.py --only datasus_sim` e comparar com
+  `python -m scripts.extract.datasus.fetch_sim_causas_externas` direto.
+- `load_to_bucket.py`: `exit(1)` quando não havia nada novo pra enviar
+  era tratado como erro (mesma classe de bug do SIM). Alinhado ao
+  contrato de 3 estados.
+
+---
+
+
 
 ### Added
 - Nova fonte **Sinesp/MJSP** (`mjsp/`) no pipeline: Base de Dados VDE
