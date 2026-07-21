@@ -16,59 +16,23 @@ O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel 
 
 ---
 
-## Fontes de Dados
- 
-O dataset reúne 5 fontes públicas, harmonizadas e prontas para análise:
- 
-| Fonte | O que traz |
+
+### Escopo
+
+O projeto cobre a violência contra a mulher em diferentes momentos: da violência relatada em inquéritos domiciliares - que muitas vezes nunca chega a virar denúncia - até o desfecho fatal, passando pelos atendimentos em serviços de saúde e pela tramitação no Judiciário.
+
+O feminicídio está contemplado, mas como desfecho de um percurso mais amplo. No recorte judicial mais abrangente do dataset, ele corresponde a cerca de 1% dos registros; os demais são as violências que o antecedem, e cuja documentação permite estudar a escalada e os pontos de intervenção.
+
+| Momento da trajetória | Fonte |
 |---|---|
-| **DataSenado** | Percepção/vivência de violência doméstica, rodadas bienais 2005–2025 |
-| **SIM/DATASUS** | Óbitos femininos por causas externas (proxy de feminicídio), série desde 1996 |
-| **PNS/IBGE** | Mulheres vítimas de violência (física, psicológica, sexual), 2013 e 2019 |
-| **Sinesp/MJSP** | Indicadores de segurança pública por UF, incl. feminicídio (quando publicado) |
-| **Macrorregião de Saúde** | Base auxiliar de geolocalização municipal (Ministério da Saúde) |
- 
-> Detalhes de cada fonte (descrição, período, ressalvas metodológicas) em [docs/referencias.md](docs/referencias.md). Colunas de cada arquivo em [docs/dicionario_variaveis.md](docs/dicionario_variaveis.md).
- 
----
- 
-```
-flor-de-aco/
-│
-├── README.md                        # apresentação e guia principal do projeto
-├── CHANGELOG.md                     # histórico de mudanças do dataset e do repositório
-├── LICENSE                          # licença MIT
-├── .gitignore                       # arquivos e pastas ignorados pelo git
-├── requirements.txt                 # dependências base do projeto
-│
-├── data/                            # dados baixados do Kaggle (ignorado pelo git)
-│   ├── mjsp/                         # Sinesp/MJSP - feminicídio e proxy de MVI feminina
-│   ├── datasen/                      # DataSenado - violência doméstica declarada
-│   │   ├── raw/                      # microdados brutos por rodada
-│   │   └── dict/                     # dicionários oficiais por rodada
-│   ├── datasus_sim/                  # SIM/DATASUS - óbitos femininos (proxy de feminicídio)
-│   ├── ibge/                         # PNS/IBGE - mulheres vítimas de violência
-│   │   └── raw/                      # microdados brutos de posição fixa
-│   └── macroregiao/                  # base auxiliar de geolocalização municipal
-│
-├── setup/
-│   ├── setup.py                     # configura o ambiente virtual automaticamente
-│   ├── kaggle_download.py           # baixa o dataset e salva em data/
-│   └── kaggle_setup.md              # instruções para configurar credenciais do Kaggle
-│
-├── docs/
-│   ├── dicionario_variaveis.md      # descrição das variáveis do dataset
-│   └── referencias.md               # fontes, legislação e leituras de referência
-│
-├── sandbox/
-│   └── _template/                   # copie esta pasta para iniciar seu estudo
-│       ├── README.md                # guia de uso e identificação do estudo
-│       ├── exploracao.ipynb         # notebook de análise exploratória
-│       └── modelagem.ipynb          # notebook de modelagem e machine learning
-│
-└── estudos/
-    └── README.md                    # guia de submissão de estudos concluídos
-```
+| Violência autorreferida, com ou sem denúncia | DataSenado, PNS/IBGE |
+| Atendimento em serviço de saúde | SINAN/DATASUS |
+| Medida protetiva concedida | DataJud/CNJ |
+| Descumprimento de medida protetiva | DataJud/CNJ |
+| Violência de gênero tipificada (lesão, psicológica, perseguição) | DataJud/CNJ |
+| Óbito por agressão | SIM/DATASUS |
+
+Mais detalhes em [github.com/rafa-trindade/flor-de-aco-foundation](https://github.com/rafa-trindade/flor-de-aco).
 
 ---
 
@@ -173,6 +137,57 @@ Toda sugestão será avaliada considerando qualidade, confiabilidade da fonte e 
 ## Contribuindo
 
 Contribuições são bem-vindas. Para estudos, siga o fluxo da seção acima. Para melhorias na estrutura do repositório, scripts ou documentação, abra uma Issue ou Pull Request diretamente.
+
+---
+ 
+## Estrutura do Projeto
+
+```
+flor-de-aco/
+│
+├── README.md                        # apresentação e guia principal do projeto
+├── CHANGELOG.md                     # histórico de mudanças do dataset e do repositório
+├── LICENSE                          # licença MIT
+├── .gitignore                       # arquivos e pastas ignorados pelo git
+├── requirements.txt                 # dependências base do projeto
+│
+├── data/                                                 # dados baixados do Kaggle (ignorado pelo git)
+│   ├── flor-de-aco-metadados.csv                         # arquivo de metadados na raiz
+│   ├── datajud/
+│   │   ├── datajud_contexto_domestico.parquet            # + marcadores transversais de violência doméstica
+│   │   ├── datajud_feminicidio.parquet                   # recorte estrito: assunto Feminicídio
+│   │   └── datajud_violencia_genero.parquet              # + lesão, psicológica, perseguição, protetiva
+│   ├── datasen/
+│   │   ├── pn_violencia_domestica_{ano}.parquet          # uma base por rodada (2005-2023)
+│   ├── datasus_sim/
+│   │   └── proxy_sim_feminicidio.parquet                 # óbitos femininos por agressão (CID-10 X85-Y09)
+│   ├── datasus_sinan/
+│   │   └── sinan_violencia_mulher.parquet                # notificações de violência não fatal
+│   ├── ibge/
+│   │   ├── pns_proxy_violencia_desconhecido_2013.parquet # por pessoa desconhecida (bloco O025)
+│   │   ├── pns_violencia_domestica_2013.parquet          # violência por pessoa conhecida (bloco O037)
+│   │   └── pns_violencia_domestica_2019.parquet          # edição 2019
+│   └── macroregiao/
+│       └── geo_macroregiao.parquet                       # municípios, macrorregiões de saúde e coordenadas
+│
+├── setup/
+│   ├── setup.py                     # configura o ambiente virtual automaticamente
+│   ├── kaggle_download.py           # baixa o dataset e salva em data/
+│   └── kaggle_setup.md              # instruções para configurar credenciais do Kaggle
+│
+├── docs/
+│   ├── dicionario_variaveis.md      # descrição das variáveis do dataset
+│   └── referencias.md               # fontes, legislação e leituras de referência
+│
+├── sandbox/
+│   └── _template/                   # copie esta pasta para iniciar seu estudo
+│       ├── README.md                # guia de uso e identificação do estudo
+│       ├── exploracao.ipynb         # notebook de análise exploratória
+│       └── modelagem.ipynb          # notebook de modelagem e machine learning
+│
+└── estudos/
+    └── README.md                    # guia de submissão de estudos concluídos
+```
 
 ---
 
