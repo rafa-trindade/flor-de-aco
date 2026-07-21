@@ -124,9 +124,8 @@ Toda sugestão será avaliada considerando qualidade, confiabilidade da fonte e 
 
 ## Documentação
 
-- [Dicionário de variáveis](docs/dicionario_variaveis.md)
-- [Referências e fontes](docs/referencias.md)
-- [Changelog](CHANGELOG.md)
+- [Dicionário de variáveis -- a criar](docs/dicionario_variaveis.md)
+- [Referências e fontes -- a criar](docs/referencias.md)
 
 
 ---
