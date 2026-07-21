@@ -10,14 +10,11 @@
 
 Inicialmente idealizado por **[Gabrielle Urcioli](https://www.linkedin.com/in/gabrielle-urcioli/)** e **[Rafael Trindade](https://www.linkedin.com/in/rafatrindade/)**, o projeto reúne uma série histórica de dados sobre feminicídio - cuidadosamente curados, padronizados e documentados - e oferece uma estrutura pronta para que pesquisadores, cientistas de dados e profissionais possam conduzir seus próprios estudos de forma organizada e reproduzível.
 
-O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br) e cobre diferentes manifestações da violência contra mulheres: desde registros policiais até óbitos por causas externas, com informações sobre perfis das vítimas, contextos, padrões territoriais e dinâmicas dos registros.
-
-O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel público e interativo - um instrumento de monitoramento, conscientização e enfrentamento da violência contra mulheres no Brasil.
+O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/rafatrindade/feminicidio-br). O objetivo de longo prazo é consolidar os estudos aqui produzidos em um painel público e interativo - um instrumento de monitoramento, conscientização e enfrentamento da violência contra mulheres no Brasil.
 
 ---
 
-
-### Escopo
+### Escopo do Projeto
 
 O projeto cobre a violência contra a mulher em diferentes momentos: da violência relatada em inquéritos domiciliares - que muitas vezes nunca chega a virar denúncia - até o desfecho fatal, passando pelos atendimentos em serviços de saúde e pela tramitação no Judiciário.
 
