@@ -27,7 +27,7 @@ O feminicídio está contemplado, mas como desfecho de um percurso mais amplo. N
 | Violência de gênero tipificada (lesão, psicológica, perseguição) | DataJud/CNJ |
 | Óbito por agressão | SIM/DATASUS |
 
-Mais detalhes em [github.com/rafa-trindade/flor-de-aco-foundation](https://github.com/rafa-trindade/flor-de-aco).
+Mais detalhes em [github.com/rafa-trindade/flor-de-aco-foundation](https://github.com/rafa-trindade/flor-de-aco-foundation).
 
 ---
 
