@@ -122,8 +122,8 @@ Toda sugestão será avaliada considerando qualidade, confiabilidade da fonte e 
 
 ## Documentação
 
+- [Fontes e Metadados](https://github.com/rafa-trindade/flor-de-aco-foundation/blob/main/docs/flor-de-aco-metadados.csv)
 - [Dicionário de variáveis -- a criar](docs/dicionario_variaveis.md)
-- [Referências e fontes -- a criar](docs/referencias.md)
 
 
 ---
